@@ -20,6 +20,10 @@ app.disable("x-powered-by");
 const swaggerDocument = YAML.load(path.join(process.cwd(), "spec/openapi.yaml"));
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
+app.get("/", (_req, res: Response) => {
+    res.redirect("/docs");
+});
+
 // Public health check endpoint
 app.get("/health", (_req, res: Response) => {
     res.json({
