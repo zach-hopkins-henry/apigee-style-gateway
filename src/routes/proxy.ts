@@ -21,7 +21,13 @@ async function forwardToTarget(
         });
 
         const upstreamLatencyMs = Date.now() - upstreamStart;
+
+        console.log(
+            `[TARGET] id=${req.correlationId} | target="${targetName}" | status=${upstreamRes.status} | ${upstreamLatencyMs}ms`
+        );
+
         const contentType = upstreamRes.headers.get("content-type") || "";
+        
         const payload = contentType.includes("application/json")
             ? await upstreamRes.json()
             : await upstreamRes.text();
