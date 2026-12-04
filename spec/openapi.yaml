@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: Enterprise API Gateway (Apigee-Style Proxy)
+  version: 1.0.0
+  description: Unified API Gateway routing requests to COVID-19 Data Explorer and Missouri Claims Mainframe services with API key validation, spike arrest, and correlation tracing.
+servers:
+  - url: http://localhost:3000
+    description: Local Gateway Server
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+security:
+  - ApiKeyAuth: []
+paths:
+  /health:
+    get:
+      summary: Gateway health check
+      security: []
+      responses:
+        "200":
+          description: Gateway is online
+  /v1/covid/{code}:
+    get:
+      summary: Look up archived 04-21-2020 COVID-19 stats by 2-letter ISO country code or country name
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+            example: US
+      responses:
+        "200":
+          description: Country statistics returned
+        "401":
+          description: Missing or invalid API key
+        "429":
+          description: Spike arrest rate limit exceeded
+  /v1/claims/{recid}:
+    get:
+      summary: Look up Missouri unemployment claim data by Record ID (MMDDYYYY)
+      parameters:
+        - name: recid
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "08012011"
+      responses:
+        "200":
+          description: Claim record returned
+        "401":
+          description: Missing or invalid API key
+        "429":
+          description: Spike arrest rate limit exceeded
