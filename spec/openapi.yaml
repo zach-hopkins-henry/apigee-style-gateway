@@ -4,6 +4,8 @@ info:
   version: 1.0.0
   description: Unified API Gateway routing requests to COVID-19 Data Explorer and Missouri Claims Mainframe services with API key validation, spike arrest, and correlation tracing.
 servers:
+  - url: https://apigee-style-gateway.onrender.com
+    description: Production Gateway (Render)
   - url: http://localhost:3000
     description: Local Gateway Server
 components:
