@@ -3,6 +3,7 @@ import path from "path";
 import swaggerUi from "swagger-ui-express";
 import YAML from "yamljs";
 import dotenv from "dotenv";
+import { verifyApiKey, GatewayRequest } from "./policies/verifyApiKey";
 
 dotenv.config();
 
@@ -22,6 +23,14 @@ app.get("/health", (_req, res) => {
         status: "UP",
         proxy: "apigee-style-gateway",
         timestamp: new Date().toISOString(),
+    });
+});
+
+// Protected /v1 gateway routes (PreFlow: VerifyAPIKey)
+app.get("/v1/whoami", verifyApiKey, (req: GatewayRequest, res) => {
+    res.json({
+        authenticated: true,
+        consumer: req.consumer,
     });
 });
 
