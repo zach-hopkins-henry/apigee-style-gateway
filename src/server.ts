@@ -6,10 +6,11 @@ import dotenv from "dotenv";
 import { verifyApiKey } from "./policies/verifyApiKey";
 import { spikeArrest } from "./policies/spikeArrest";
 import { assignMessage, TracedRequest } from "./policies/assignMessage";
+import proxyRouter from "./routes/proxy";
 
 dotenv.config();
 
-const app = express();
+export const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
@@ -20,7 +21,7 @@ const swaggerDocument = YAML.load(path.join(__dirname, "../spec/openapi.yaml"));
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Public health check endpoint
-app.get("/health", (_req, res) => {
+app.get("/health", (_req, res: Response) => {
     res.json({
         status: "UP",
         proxy: "apigee-style-gateway",
@@ -39,7 +40,12 @@ app.get("/v1/whoami", preFlow, (req: TracedRequest, res: Response) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Gateway runnning on http://localhost:${PORT}`);
-    console.log(`OpenAPI Swagger Docs available at http://localhost:${PORT}/docs`);
-});
+// Mount TargetEndpoint proxy routes
+app.use("/v1", preFlow, proxyRouter);
+
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Gateway running on http://localhost:${PORT}`);
+        console.log(`OpenAPI Swagger Docs available at http://localhost:${PORT}/docs`);
+    });
+}
