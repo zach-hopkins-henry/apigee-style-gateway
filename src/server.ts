@@ -1,9 +1,11 @@
-import express from "express";
+import express, { Response } from "express";
 import path from "path";
 import swaggerUi from "swagger-ui-express";
 import YAML from "yamljs";
 import dotenv from "dotenv";
-import { verifyApiKey, GatewayRequest } from "./policies/verifyApiKey";
+import { verifyApiKey } from "./policies/verifyApiKey";
+import { spikeArrest } from "./policies/spikeArrest";
+import { assignMessage, TracedRequest } from "./policies/assignMessage";
 
 dotenv.config();
 
@@ -26,10 +28,13 @@ app.get("/health", (_req, res) => {
     });
 });
 
-// Protected /v1 gateway routes (PreFlow: VerifyAPIKey)
-app.get("/v1/whoami", verifyApiKey, (req: GatewayRequest, res) => {
+// PreFlow pipeline for all /v1 routes: Trace -> VerifyAPIKey -> SpikeArrest
+const preFlow = [assignMessage, verifyApiKey, spikeArrest];
+
+app.get("/v1/whoami", preFlow, (req: TracedRequest, res: Response) => {
     res.json({
         authenticated: true,
+        correlationId: req.correlationId,
         consumer: req.consumer,
     });
 });
