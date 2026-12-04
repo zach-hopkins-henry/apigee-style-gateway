@@ -2,11 +2,11 @@
     "name": "apigee-style-gateway",
     "version": "1.0.0",
     "description": "Enterprise API Gateway simulator modeled after Google Apigee",
-    "main": "dist/server.js",
+    "main": "dist/src/server.js",
     "scripts": {
         "dev": "ts-node src/server.ts",
         "build": "tsc",
-        "start": "node dist/server.js",
+        "start": "node dist/src/server.js",
         "test": "jest"
     },
     "dependencies": {
