@@ -17,7 +17,7 @@ app.use(express.json());
 app.disable("x-powered-by");
 
 // Load OpenAPI 3.0 contract and serve interactive Swagger UI at /docs
-const swaggerDocument = YAML.load(path.join(__dirname, "../spec/openapi.yaml"));
+const swaggerDocument = YAML.load(path.join(process.cwd(), "spec/openapi.yaml"));
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Public health check endpoint
