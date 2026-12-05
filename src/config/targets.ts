@@ -21,3 +21,5 @@ export const TARGET_BACKENDS = {
     covid: process.env.COVID_TARGET_URL || "https://covid-data-explorer.onrender.com",
     claims: process.env.CLAIMS_TARGET_URL || "https://missouri-claims-mainframe-app.onrender.com",
 };
+
+export const GATEWAY_SECRET = process.env.GATEWAY_SECRET || "demo-secret-2026";
