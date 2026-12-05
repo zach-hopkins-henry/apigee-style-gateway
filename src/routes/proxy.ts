@@ -1,5 +1,5 @@
 import { Router, Response } from "express";
-import { TARGET_BACKENDS } from "../config/targets";
+import { TARGET_BACKENDS, GATEWAY_SECRET } from "../config/targets";
 import { TracedRequest } from "../policies/assignMessage";
 
 const router = Router();
@@ -15,6 +15,7 @@ async function forwardToTarget(
     try {
         const upstreamRes = await fetch(targetUrl, {
             headers: {
+                "X-Gateway-Secret": GATEWAY_SECRET,
                 "X-Correltation-ID": req.correlationId || "",
                 "X-Forwarded-By": "apigee-style-gateway",
             },
