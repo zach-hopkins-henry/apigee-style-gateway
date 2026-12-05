@@ -38,7 +38,7 @@ app.get("/", (_req, res: Response) => {
         <head>
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <title>Enterprise API & Reverse Gateway</title>
+            <title>Apigee-Style Enterprise API Gateway</title>
             <style>
                 body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 720px; margin: 3rem auto; padding: 0 1rem; }
                 h1 { color: #38bdf8; }
@@ -50,20 +50,20 @@ app.get("/", (_req, res: Response) => {
             </style>
         </head>
         <body>
-            <h1>Apigee-Style Enterprise Gateway</h1>
-            <p>Unified reverse-proxy & API gateway enforcing SpikeArrest rate limiting, correlation tracing, and X-Gateway-Secret backend isolation.</p>
+            <h1>Apigee-Style Enterprise API Gateway</h1>
+            <p>Centralized REST API gateway modeled after Google Apigee-enforcing OpenAPI 3.0 contracts, API key authentication, SpikeArrest rate limiting, and X-Correlation-ID telemetry across Python and IBM z/OS mainframe services.</p>
             <div class="grid">
-                <a class="card" href="/covid">
+                <a class="card" href="https://covid-data-explorer.onrender.com" target="_blank" rel="noopener">
                     <strong>COVID-19 Historical Data Explorer &rarr;</strong>
-                    <span>Proxied Python/Flask application (/covid)</span>
+                    <span>Python/Flask frontend routing live country searches through /v1/covid/{code}</span>
                 </a>
-                <a class="card" href="/claims">
+                <a class="card" href="https://missouri-claims-mainframe-app.onrender.com" target="_blank" rel="noopener">
                     <strong>Missouri Unemployment Claims Portal &rarr;</strong>
-                    <span>Proxied IBM z/OS COBOL + VSAM KSDS application (/claims)</span>
+                    <span>TypeScript/Express + IBM z/OS COBOL/VSAM frontend routing queries through /v1/claims/{recid}</span>
                 </a>
                 <a class="card" href="/docs">
                     <strong>OpenAPI 3.0 Swagger Documentation &rarr;</strong>
-                    <span>Authenticated REST API endpoints (/v1/covid, /v1/claims)</span>
+                    <span>Interactive API explorer for authenticated REST endpoints (/v1/covid, /v1/claims)</span>
                 </a>
             </div>
         </body>
