@@ -61,14 +61,14 @@ async function forwardToTarget(
 // Route 1: COVID-19 Data Explorer (2-letter ISO country code or country name)
 router.get("/covid/:code", async (req: TracedRequest, res: Response) => {
     const code = encodeURIComponent(String(req.params.code).toUpperCase());
-    const targetUrl = `${TARGET_BACKENDS.covid}/?q=${code}`;
+    const targetUrl = `${TARGET_BACKENDS.covid}/api/covid?q=${code}`;
     await forwardToTarget(req, res, "covid-data-explorer", targetUrl);
 });
 
 // Route 2: Missouri Claims Mainframe (MMDDYYYY record ID)
 router.get("/claims/:recid", async (req: TracedRequest, res: Response) => {
     const recid = encodeURIComponent(String(req.params.recid));
-    const targetUrl = `${TARGET_BACKENDS.claims}/?recid=${recid}`;
+    const targetUrl = `${TARGET_BACKENDS.claims}/api/claims?recid=${recid}`;
     await forwardToTarget(req, res, "missouri-claims-mainframe", targetUrl);
 });
 

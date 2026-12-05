@@ -18,6 +18,18 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true}));
 app.disable("x-powered-by");
 
+// Apigee-style CORS Policy so frontend portals can all /v1 APIs from the browser
+app.use((req, res, next) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-api-key, x-correlation-id");
+    if (req.method === "OPTIONS") {
+        res.sendStatus(204);
+        return;
+    }
+    next();
+});
+
 // Gateway Portal Landing Page
 app.get("/", (_req, res: Response) => {
     res.send(`
