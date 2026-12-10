@@ -53,6 +53,10 @@ app.get("/", (_req, res: Response) => {
             <h1>Apigee-Style Enterprise API Gateway</h1>
             <p>Centralized REST API gateway modeled after Google Apigee-enforcing OpenAPI 3.0 contracts, API key authentication, SpikeArrest rate limiting, and X-Correlation-ID telemetry across Python and IBM z/OS mainframe services.</p>
             <div class="grid">
+                <a class="card" href="https://macro-yield-monitor.onrender.com" target="_blank" rel="noopener">
+                    <strong>U.S. Treasury Curve, Real Yields &amp; Credit Stress Monitor &rarr;</strong>
+                    <span>Python/Flask + Compiled GnuCOBOL (COMP-3) DV01 engine routing live macro spreads through /v1/macro/*</span>
+                </a>
                 <a class="card" href="https://covid-data-explorer.onrender.com" target="_blank" rel="noopener">
                     <strong>COVID-19 Historical Data Explorer &rarr;</strong>
                     <span>Python/Flask frontend routing live country searches through /v1/covid/{code}</span>

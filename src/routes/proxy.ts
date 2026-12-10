@@ -72,4 +72,47 @@ router.get("/claims/:recid", async (req: TracedRequest, res: Response) => {
     await forwardToTarget(req, res, "missouri-claims-mainframe", targetUrl);
 });
 
+// Proxy GET /v1/macro/summary -> macro-yield-monitor /api/macro/summary
+router.get("/macro/summary", async (req: TracedRequest, res: Response) => {
+    const refresh = req.query.refresh ? `?refresh=${encodeURIComponent(String(req.query.refresh))}` : "";
+    const targetUrl = `${TARGET_BACKENDS.macro}/api/macro/summary${refresh}`;
+    await forwardToTarget(req, res, "macro-yield-monitor", targetUrl);
+});
+
+// Proxy POST /v1/macro/risk -> macro-yield-monitor /api/macro/risk (COBOL COMP-3 DV01 Engine)
+router.post("/macro/risk", async (req: TracedRequest, res: Response) => {
+    const targetUrl = `${TARGET_BACKENDS.macro}/api/macro/risk`;
+    const startTime = Date.now();
+    try {
+        const upstream = await fetch(targetUrl, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "x-correlation-id": req.correlationId || "",
+            },
+            body: JSON.stringify(req.body || {}),
+        });
+        const data = await upstream.json();
+        const latencyMs = Date.now() - startTime;
+        console.log(`[TARGET] service=macro-yield-monitor status=${upstream.status} latencyMs=${latencyMs} correlationId=${req.correlationId}`);
+        res.status(upstream.status).json({
+            meta: {
+                proxy: "apigee-style-gateway",
+                targetService: "macro-yield-monitor",
+                correlationId: req.correlationId,
+                consumer: req.consumer?.name || "unknown",
+                latencyMs,
+            },
+            data,
+        });
+    } catch (err) {
+        res.status(502).json({
+            fault: {
+                faultstring: "Target service unavailable",
+                detail: { errorcode: "messaging.adaptors.http.flow.ServiceUnavailable", target: "macro-yield-monitor" },
+            },
+        });
+    }
+});
+
 export default router;
